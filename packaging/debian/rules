@@ -36,6 +36,11 @@ override_dh_auto_install:
 		install -d debian/google-guest-agent/usr/lib/google/guest_agent/GuestTelemetryExtension;\
 		install -p -m 0644 google-guest-agent/build/configs/usr/lib/google/guest_agent/GuestTelemetryExtension/manifest.binpb debian/google-guest-agent/usr/lib/google/guest_agent/GuestTelemetryExtension/manifest.binpb;\
 		install -p -m 0755 google-guest-agent/cmd/guest_telemetry_extension/guest_telemetry debian/google-guest-agent/usr/lib/google/guest_agent/GuestTelemetryExtension/guest_telemetry;\
+		install -d debian/google-guest-agent/usr/lib/google/guest_agent/GuestNetConfigurer;\
+		install -p -m 0644 google-guest-agent/cmd/guest_net_configurer/package/manifest.linux.binpb debian/google-guest-agent/usr/lib/google/guest_agent/GuestNetConfigurer/manifest.binpb;\
+		install -p -m 0755 google-guest-agent/cmd/guest_net_configurer/src/guest_net_configurer debian/google-guest-agent/usr/lib/google/guest_agent/GuestNetConfigurer/guest_net_configurer;\
+		install -p -m 0755 google-guest-agent/cmd/guest_net_configurer/package/usr/bin/google_set_multiqueue debian/google-guest-agent/usr/bin/google_set_multiqueue;\
+		install -p -m 0755 google-guest-agent/cmd/guest_net_configurer/package/usr/bin/gce-nic-naming debian/google-guest-agent/usr/bin/gce-nic-naming;\
 	fi
 
 override_dh_golang:
@@ -51,6 +56,8 @@ override_dh_auto_build:
 		VERSION=$(VERSION) make -C google-guest-agent cmd/gce_metadata_script_runner/gce_metadata_script_runner;\
 		VERSION=$(VERSION) make -C google-guest-agent cmd/metadata_script_runner_compat/gce_compat_metadata_script_runner;\
 		make -C google-guest-agent cmd/guest_telemetry_extension/guest_telemetry;\
+		make -C google-guest-agent cmd/guest_net_configurer/src/guest_net_configurer;\
+		make -C google-guest-agent cmd/guest_net_configurer/package/manifest.linux.binpb;\
 	fi
 
 override_dh_installinit:
